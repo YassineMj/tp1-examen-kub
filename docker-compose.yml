@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  nginx1:
+    image: nginx:latest
+    container_name: nginx-instance-1
+    ports:
+      - "8081:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      - services-network
+
+  nginx2:
+    image: nginx:latest
+    container_name: nginx-instance-2
+    ports:
+      - "8082:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      - services-network
+
+  apache:
+    image: httpd:latest
+    container_name: apache-instance
+    ports:
+      - "8083:80"
+    volumes:
+      - ./index.html:/usr/local/apache2/htdocs/index.html:ro
+    networks:
+      - services-network
+
+networks:
+  services-network:
+    driver: bridge
